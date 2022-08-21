@@ -1,0 +1,35 @@
+Test case properties are specified by a combination of 
+
+1. A YAML (`*.yaml`) file in the test case directory, and
+2. Files in the test case directory with extensions matching a property name.
+
+Test case properties can also be assigned default values in the [[Test Suite Properties]].
+
+Most properties have reasonable defaults, so only  a handful often need to be specified to indicate what differs from one test case to the next.
+
+A complete set of test case properties in the YAML file would look like:
+
+```yaml
+params: foo bar      # command line parameters to be supplied to the program.
+weight: 1            # weight of this test case for computing overall grade
+launch: ./myProgram  # command line to run the test.
+expected: Should print this. # Usually supplied in a `something.expected` file.
+timelimit: 10        # Number of seconds before we assume that the program is hung up or caught in a loop.
+stderr: false        # Should output to the standard error stream be examined?
+status: true         # Should a non-zero status code from the program cause a test case faulure.
+grading:             # A list of grading criteria, in downward descending value of partial credit
+  - oracle: edu.odu.cs.cs400.CustomOracle  # What oracle to use
+    cap: 100                               # How many points (out of 100) this option is worth.
+    ws: false                              # Is whitespace significant?
+    case: true                             # Is upper/lower case significant?
+    scoring:                               # Scoring scheme (All, ByLine, ByToken)
+    precision: .01                         # Precision used when comparing numbers in the output.
+    emptyLines: false                      # Are empty lines significant?
+    punctuation: true                      # Are errors in punctuation characters significant?
+    numbersOnly: false                     # Should test evaluation ignore everything that is not a number?
+    command: /home/instructor/bin/compareOutputs  # For External oracles, a command line to run
+  - cap: 80                                # e.g., partial credit worth up to 80%
+    numbersOnly: true                      # look at only the numbers, ignoring everything else
+```
+
+See also: [[Oracles]]
