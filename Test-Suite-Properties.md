@@ -6,8 +6,8 @@ A complete set of test suite properties would look like:
 
 ```yaml
 assignment: assignment name 
-reportTemplate: /home/instructor/cs400/gradeSheet.xlsx  # Grade computations
 dueDate: 2022-04-01
+latePenalties: [10, 20, 100]  # late penalties as a % per day late.  Default is [100] - 100% penalty when late
 build:    # properties describing how to compile/build the submitted programs
   command: make -k      # command to run
   weight: 1             # Weight of build success/failure in the grading calculations
