@@ -2,7 +2,7 @@
 
 ## Inputs 
 
-There are five critical file directories:
+There are six critical directories:
 
 
 1. The _Gold_ directory (optional): Contains the instructor's code for the assignment. 
@@ -11,21 +11,23 @@ There are five critical file directories:
 
     In many cases, this contains an entire working solution to the assignment.
 
-2. The _Submissions_ directory, containing the submissions from all students, each in its own subdirectory. A student's individual submission directory contains all of a student's code, but may also contain copies of files from the _gold_ directory provided by the instructor. 
+2. The _Instructor Code_ directory (optional), containing instructor code that must be combined with the student's
+   to form the entire program.   If not specified, this defaults to the _Gold_ directory.
 
-3. The _Tests_ directory: Contains files that define how the project is to be built and tested. 
+3. The _Submissions_ directory, containing the submissions from all students, each in its own subdirectory. A student's individual submission directory contains all of a student's code, but may also contain copies of files provided to the student by the instructor. 
 
-4. The _Staging_ directory: where the student code is collected, compiled, and tested.
+4. The _Tests_ directory: Contains files that define how the project is to be built and tested. 
 
-5. The _Reporting_ directory: where info about the performance of the students' submissions is placed.
+5. The _Staging_ directory: where the student code is collected, compiled, and tested.
 
-In addition to these directories, the instructor supplies a _grading template_, a `.xslx` spreadsheet that computes the student's overall grade from the detailed information accumulated during testing.
+6. The _Reporting_ directory: where info about the performance of the students' submissions is placed.
+
 
 ## The Grading Model
 
 1. Setup
 
-    * The contents of the Gold directory, excluding selected files, are copied to the Staging directory.
+    * The contents of the Instructor Code directory, excluding selected files, are copied to the Staging directory.
     * The files that were omitted from the Gold copy are copied from the Submission directory to the Staging directory.
 
 2. Build
@@ -46,6 +48,6 @@ In addition to these directories, the instructor supplies a _grading template_, 
 
 4. Report
 
-    Build and test results are assembled into a copy of the grading template, and the resulting spreadsheet
-    is deposited in the Reporting directory
+    Build and test results are assembled into a CSV file for the instructor's gradebook and an HTML grade report
+    for each student. 
 
