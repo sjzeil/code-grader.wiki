@@ -18,9 +18,11 @@ There are six critical directories:
 
 4. The _Tests_ directory: Contains files that define how the project is to be built and tested. 
 
-5. The _Staging_ directory: where the student code is collected, compiled, and tested.
+5. The _Reporting_ directory: where info about the performance of the students' submissions is placed.
 
-6. The _Reporting_ directory: where info about the performance of the students' submissions is placed.
+6. The _Staging_ directory (optional): where the student code is collected, compiled, and tested.  By default, this
+   is a temporary directory within the _Reporting_ directory.
+
 
 
 ## The Grading Model
