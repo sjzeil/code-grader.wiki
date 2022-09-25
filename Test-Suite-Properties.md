@@ -7,7 +7,14 @@ A complete set of test suite properties would look like:
 ```yaml
 assignment: assignment name 
 dueDate: 2022-04-01
-latePenalties: [10, 20, 100]  # late penalties as a % per day late.  Default is [100] - 100% penalty when late
+latePenalties: [10, 20, 100]  # late penalties as a % per day late.  
+                              #   Default is [100] - 100% penalty when late
+dateSubmitted: # How to determine the submission date? Pick one of the following.
+  mod: @I/someFile   # Use the last modification date&time of some file, 
+                     #   where @I is the student's submission directory.
+  in: @I/someFile    # use the date & time written in to some file.
+  git: true          # If the submission directory is the root of a git repository,
+                     #   use the last commit date.   (Default)
 build:    # properties describing how to compile/build the submitted programs
   command: make -k      # command to run
   weight: 1             # Weight of build success/failure in the grading calculations
