@@ -28,6 +28,10 @@ grading:             # A list of grading criteria, in downward descending value 
     punctuation: true                      # Are errors in punctuation characters significant?
     numbersOnly: false                     # Should test evaluation ignore everything that is not a number?
     command: /home/instructor/bin/compareOutputs  # For External oracles, a command line to run
+    pattern: (?<pts>[0-9]+) */ *(?<poss>[0-9]+) # For SelfScored oracles, a patterns used t identify the
+                                                # number of points scored and, optionally, the number of
+                                                # points possible.  E.g., an output containing "3 / 4" would
+                                                # receive a score of 75.
   - cap: 80                                # e.g., partial credit worth up to 80%
     numbersOnly: true                      # look at only the numbers, ignoring everything else
 ```
