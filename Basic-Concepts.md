@@ -7,12 +7,10 @@ There are six critical directories:
 
 1. The _Gold_ directory (optional): Contains the instructor's code for the assignment. 
 
-    At the very least, this includes files provided by the instructor that students might not be expected to change. 
-
-    In many cases, this contains an entire working solution to the assignment.
+    This should be a full copy of the program that can be built and run. When provided, this is used to generate the expected test output and expected test run timings.
 
 2. The _Instructor Code_ directory (optional), containing instructor code that must be combined with the student's
-   to form the entire program.   If not specified, this defaults to the _Gold_ directory.
+   to form the entire program.   If not specified, this defaults to the _Gold_ directory (if that has been provided).
 
 3. The _Submissions_ directory, containing the submissions from all students, each in its own subdirectory. A student's individual submission directory contains all of a student's code, but may also contain copies of files provided to the student by the instructor. 
 
