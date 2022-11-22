@@ -1,6 +1,7 @@
 Test suite properties are specified by a YAML (*.yaml) file in the test suite directory.
 
 Most properties have reasonable defaults, so only a handful often need to be specified. 
+* Properties that specify file paths, commands, or command parameters have [[short-cut substitutions|Short Cuts]].
 
 A complete set of test suite properties would look like:
 
