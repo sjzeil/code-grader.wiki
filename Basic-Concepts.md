@@ -25,26 +25,31 @@ There are six critical directories:
 
 ## The Grading Model
 
+<img src='https://sjzeil.github.io/code-grader/images/flow.png' align='right' style='max-width:66%;' />
+
 1. Setup
 
-    * The contents of the Instructor Code directory, excluding selected files, are copied to the Staging directory.
-    * The files that were omitted from the Gold copy are copied from the Submission directory to the Staging directory.
+    * If the instructor has provided a Gold version, its source code is copied to the gold Stage.
+    * If the instructor has provided a Gold version or Instructor code, that code is copied to the student Stage. 
+    * A student's submitted code is copied to the student Stage. This may supplement or overwrite the instructor-supplied code. 
 
 2. Build
-    * If a Gold directory has been provided, the program in it is built.
-    * The student's program in the Submission directory is built.
+    * If a Gold version has been provided, the program in the gold Stage is built.
+    * The student's program student Stage is built.
 
 3. Test
     
-    Each test case in the Test directory is run and scored.
+    For each test case in the Test directory:
+    * The test case info is copied into the student's Reporting directory, into the student Stage, and, if a gold version was provided, into the gold Stage.
+    * If a Gold version was provided, the program in the gold Stage is run on that test case.
+    * The program in the student Stage is run on that test case.
+        * Student programs that run overly long are terminated.
+            * If a Gold version was supplied, the time limit for the student's program is a multiple of the time taken by the Gold program on the same test case. 
+            * If no Gold program is available, the time limit can be specified as part of the test case configuration.
+    * The output from the student program is scored.
+        * By default, output from the student's submission is compared to output from the Gold program on the same test.
+        * If no Gold program is available, output from the student's submission is compared to expected output provided as part of the test case info.
 
-    * By default, output from the student's submission is compared to output from the Gold program on the same test.
-    * If no Gold program is available, output from the student's submission is compared to expected output provided in separate files.
-
-    Student programs that run overly long are assumed to be incorrect and terminated.
-
-    * By default, the time limit for the student's program is a multiple of the time taken by the Gold program on the same test case. 
-    * If no Gold program is available, the time limit can be specified as part of the test case configuration.
 
 4. Report
 
