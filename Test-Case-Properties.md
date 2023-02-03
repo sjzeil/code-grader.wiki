@@ -32,6 +32,7 @@ grading:             # A list of grading criteria, in downward descending value 
                                                 # number of points scored and, optionally, the number of
                                                 # points possible.  E.g., an output containing "3 / 4" would
                                                 # receive a score of 75.
+    files: ["foo.o", "src/bar.class"]      # Used with "files" oracle only, scores based on presence of files
   - cap: 80                                # e.g., partial credit worth up to 80%
     numbersOnly: true                      # look at only the numbers, ignoring everything else
 ```
