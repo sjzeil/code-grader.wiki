@@ -16,15 +16,18 @@ Options are
 
     Path to the directory where student results will be recorded (required)
 
-* `-iSrc` _path_
+* `-isrc` _path_
 
     Path to the directory containing instructor-supplied source code (optional, defaults to gold directory)
+
+    * If the _path_ is "-", no instructor-supplied source code is copied into the stage.
 
 * `-gold` _path_
 
     Path to the directory containing a complete instructor solution.   (optional)
 
-    * If neither `-iSrc` nor `-gold` are given, then no instructor-supplied code is copied into the stage.
+    * If neither `-isrc` nor `-gold` are given, then no instructor-supplied code is copied into the stage.
+    * If `-gold` is given and `-isrc` is given as "-", then no instructor-supplied code is copied into the stage.
 
 
 * `-stage` _path_
