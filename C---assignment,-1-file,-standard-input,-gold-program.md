@@ -55,3 +55,7 @@ With so little information provided, the grader falls back on default behaviors 
 * In the absence of a makefile or other build file, and lacking other instructions, the grader notices the presence of `.cpp` files and compiles all of them.
     * Alternatively, it would have recognized `.java` or `.py` files and taken different default actions.
 * Lacking other instructions, the grader looks after compilation for any executable file and, if exactly one is found, assumes that to be the compiled program that needs to be tested. 
+
+---
+
+After the tests have been run, each student will have a grade report, e.g., `graded/perfect/perfect.html`, `graded/broken/broken.html`.  A summay of all student grades will be in `graded/classSummary.csv`.
