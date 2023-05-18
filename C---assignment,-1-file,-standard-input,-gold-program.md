@@ -1,3 +1,8 @@
+# Simple C++ code, reading from standard in
+
+The entire set of directories and files for this example can be found [here](../tree/main/src/systest/data/tutorials/simpleCppStdIn).
+
+
 # The Assignment
 
 We look at a very basic C++ programming assignment: 
@@ -25,5 +30,28 @@ Student code has been gathered into a `submissions` directory. Each student has 
 * _looped_: has submitted code that gets caught in an infinite loop for all non-zero inputs.
 * _perfect_: has submitted a completely correct program.
 
-The entire set of directories and files for this example can be found [here](../tree/main/src/systest/data/tutorials/simpleCppStdIn).
+    java -cp ../../build/libs/code-grader*.jar edu.odu.cs.zeil.codegrader.run.CLI \
+        -suite Tests \
+        -submissions submissions \
+        -gold Gold \
+        -isrc - \
+        -recording graded
 
+The command parameters indicate that test suite is in `Tests`, the student
+submissions are in `submissions/`, the instructor's solution is in `Gold/`,
+no instructor code will be combined with student's code before grading,
+and the grading information will be recorded in `graded/`.
+
+Because a gold version of the code has been supplied, the instructor did not
+need to explicitly provide correct outputs. Instead, for each test case,
+
+1. The gold version will be run on the test case input. The output will be
+   captured and the time required to run the program recorded.
+2. The student's code will be run on the same test case input, with a time
+   limit of 4 times the time taken by the instructor's code.
+
+With so little information provided, the grader falls back on default behaviors for compiling and executing.
+
+* In the absence of a makefile or other build file, and lacking other instructions, the grader notices the presence of `.cpp` files and compiles all of them.
+    * Alternatively, it would have recognized `.java` or `.py` files and taken different default actions.
+* Lacking other instructions, the grader looks after compilation for any executable file and, if exactly one is found, assumes that to be the compiled program that needs to be tested. 
