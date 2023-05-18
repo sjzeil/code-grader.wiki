@@ -25,5 +25,5 @@ Student code has been gathered into a `submissions` directory. Each student has 
 * _looped_: has submitted code that gets caught in an infinite loop for all non-zero inputs.
 * _perfect_: has submitted a completely correct program.
 
-The entire set of directories and files for this example can be found [here]()/
+The entire set of directories and files for this example can be found [here](../tree/main/src/systest/data/tutorials/simpleCppStdIn).
 
