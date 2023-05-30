@@ -3,7 +3,7 @@
 The entire set of directories and files for this example can be found [here](../tree/main/src/systest/data/tutorials/simpleJavaParams).
 
 
-# The Assignment
+## The Assignment
 
 We look at a very basic Java programming assignment: 
 
@@ -14,6 +14,8 @@ We look at a very basic Java programming assignment:
 > replacing _X_ and _Y_ by the appropriate numbers, printed to 2 and 4 decimal places, respectively.
 
 For this assignment, the instructor has provided a solution in `Gold/computeSqrt.java`.
+
+## Setting Up the Tests
 
 The instructor wants to test all submissions on the inputs: 0.01, 2, and 100. Accordingly, the instructor 
 
@@ -29,6 +31,8 @@ Student code has been gathered into a `submissions` directory. Each student has 
 * _imperfect_: has submitted code that computes the correct numeric answer, but the text part of the output has an upper/lower case error.
 * _looped_: has submitted code that gets caught in an infinite loop for all non-zero inputs.
 * _perfect_: has submitted a completely correct program.
+
+## Running the Tests
 
     java -cp ../../build/libs/code-grader*.jar edu.odu.cs.zeil.codegrader.run.CLI \
         -suite Tests \
@@ -57,4 +61,15 @@ With so little information provided, the grader falls back on default behaviors 
 
 ---
 
-After the tests have been run, each student will have a grade report, e.g., `graded/perfect/perfect.html`, `graded/broken/broken.html`.  A summay of all student grades will be in `graded/classSummary.csv`.
+After the tests have been run, each student will have a grade report, e.g., `graded/perfect/perfect.html`, `graded/broken/broken.html`.  A summary of all student grades will be in `graded/classSummary.csv`.
+
+## Alternative Method for Supplying Parameters
+
+As tests grow more elaborate, it may be that we will have more than one piece of information required to define a new test.
+
+Each test can have a `.yaml` file that contains multiple test attributes. These attributes carry the same name as the extensions of the files that can be used to supply them. For example, for `test01`, we can place `0.01` inside a file `test.params`, _or_ we could create a file `test.yaml` that supplies that same info in a `params` field:
+
+```
+params: 0.01
+```
+
