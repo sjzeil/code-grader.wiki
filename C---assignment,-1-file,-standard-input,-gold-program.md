@@ -3,7 +3,7 @@
 The entire set of directories and files for this example can be found [here](../tree/main/src/systest/data/tutorials/simpleCppStdIn).
 
 
-# The Assignment
+## The Assignment
 
 We look at a very basic C++ programming assignment: 
 
@@ -14,6 +14,8 @@ We look at a very basic C++ programming assignment:
 > replacing _X_ and _Y_ by the appropriate numbers, printed to 2 and 4 decimal places, respectively.
 
 For this assignment, the instructor has provided a solution in `Gold/instructorSqrt.cpp`.
+
+## Setting Up the Tests
 
 The instructor wants to test all submissions on the inputs: 0.01, 2, and 100. Accordingly, the instructor 
 
@@ -29,6 +31,8 @@ Student code has been gathered into a `submissions` directory. Each student has 
 * _imperfect_: has submitted code that computes the correct numeric answer, but the text part of the output has an upper/lower case error.
 * _looped_: has submitted code that gets caught in an infinite loop for all non-zero inputs.
 * _perfect_: has submitted a completely correct program.
+
+### Running the Tests
 
     java -cp ../../build/libs/code-grader*.jar edu.odu.cs.zeil.codegrader.run.CLI \
         -suite Tests \
@@ -58,4 +62,4 @@ With so little information provided, the grader falls back on default behaviors 
 
 ---
 
-After the tests have been run, each student will have a grade report, e.g., `graded/perfect/perfect.html`, `graded/broken/broken.html`.  A summay of all student grades will be in `graded/classSummary.csv`.
+After the tests have been run, each student will have a grade report, e.g., `graded/perfect/perfect.html`, `graded/broken/broken.html`.  A summary of all student grades will be in `graded/classSummary.csv`.
