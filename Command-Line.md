@@ -46,3 +46,14 @@ Options are
 
     Restricts grading to a single test case.  (optional, defaults to grading all test cases)
 
+* `-inPlace`
+
+    Instead of copying the submitted assignment files and test data to a stage and recording directory,
+    does all work within the submission directory. This is useful for packaging tests for students to
+    run before submission.
+    
+    1. The `-submissions` directory is assumed to point directly to a student work directory instead of to
+       a directory of submissions.
+    2. The `-submissions` directory is used as the staging area.
+    3. No Gold version is used.
+    4. The `-recording` directory is set to the `-suite` directory (expected to be a directory within the `-submissions` directory.
