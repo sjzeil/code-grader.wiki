@@ -35,6 +35,14 @@ grading:             # A list of grading criteria, in downward descending value 
     files: ["foo.o", "src/bar.class"]      # Used with "files" oracle only, scores based on presence of files
   - cap: 80                                # e.g., partial credit worth up to 80%
     numbersOnly: true                      # look at only the numbers, ignoring everything else
+# The remaining properties allow test cases to depend upon earlier test case success or failure.
+kind: test                                 # A tag name used to determine when (if ever) a test case should be performed. A test case 
+                                           # is performed only if it's "kind" tag is activated.   A test suite always begins by activating
+                                           # the tag "build". The default build task will activate the tag "test" and either 
+                                           # "buildOK" or "buildFailed"
+onFail: []                                 # a list of tags to activate if this test case fails
+onSuccess: []                              # a list of tags to activate if this test case succeeds
+failIf: buildFailed                        # If this tag is active, then this case should fail, unrun, with a score of zero.
 ```
 
 See also: [[Oracles]]
