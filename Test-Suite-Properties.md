@@ -16,6 +16,7 @@ dateSubmitted: # How to determine the submission date? Pick one of the following
   in: @I/someFile    # use the date & time written in to some file.
   git: true          # If the submission directory is the root of a git repository,
                      #   use the last commit date.   (Default)
+  totals: true       # Report weights and totals in the grade report (Default true). 
 build:    # properties describing how to compile/build the submitted programs
   command: make -k      # command to run
   weight: 1             # Weight of build success/failure in the grading calculations
