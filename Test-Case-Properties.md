@@ -12,6 +12,8 @@ A complete set of test case properties in the YAML file would look like:
 ```yaml
 params: foo bar      # command line parameters to be supplied to the program.
 weight: 1            # weight of this test case for computing overall grade
+multiplier: false    # indicates whether this case's score is multiplied by the other scores instead 
+                     #   of adding to them
 launch: ./myProgram  # command line to run the test.
 expected: Should print this. # Usually supplied in a `something.expected` file.
 timelimit: 10        # Number of seconds before we assume that the program is hung up or caught in a loop.
