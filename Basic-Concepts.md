@@ -46,9 +46,11 @@ There are six critical directories:
         * Student programs that run overly long are terminated.
             * If a Gold version was supplied, the time limit for the student's program is a multiple of the time taken by the Gold program on the same test case. 
             * If no Gold program is available, the time limit can be specified as part of the test case configuration.
-    * The output from the student program is scored.
-        * By default, output from the student's submission is compared to output from the Gold program on the same test.
-        * If no Gold program is available, output from the student's submission is compared to expected output provided as part of the test case info.
+    * The output from the student program is scored. 
+        * An "oracle" is run that examines the student's output for correctness.  Several oracles are packaged with CodeGrader, or the instructor may supply their own.
+        * The default oracle compares the student's output against a file of expected output.
+            * If a Gold version was provided, then the expected output is taken from the prior execution of the gold program on the same test.
+            * If no Gold program is available, output from the student's submission is compared to expected output provided as part of the test case configuration.
 
 
 4. Report
